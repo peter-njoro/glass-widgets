@@ -6,91 +6,447 @@ msgid ""
 msgstr ""
 "Project-Id-Version: glass-widgets 1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-24 12:00+0000\n"
-"PO-Revision-Date: 2026-07-24 12:00+0000\n"
-"Last-Translator: NaumovSN <NaumovSN@github>\n"
+"POT-Creation-Date: 2026-11-05 17:09+0100\n"
+"PO-Revision-Date: 2026-12-09 09:00+0800\n"
+"Last-Translator: Felix Wang <172729123+felix-windsor@users.noreply.github.com>\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: prefs.js:13
+#: prefs.js:18
 msgid "General"
 msgstr "Общие"
 
-#: prefs.js:19
+#: prefs.js:23
 msgid "Widgets"
 msgstr "Виджеты"
 
-#: prefs.js:23
+#: prefs.js:27
 msgid "Clock widget"
 msgstr "Виджет часов"
 
-#: prefs.js:24
+#: prefs.js:28
 msgid "Show a frosted glass clock on the desktop"
 msgstr "Показывать часы с матовым стеклом на рабочем столе"
 
-#: prefs.js:30
+#: prefs.js:34
 msgid "System stats widget"
 msgstr "Виджет системной статистики"
 
-#: prefs.js:31
+#: prefs.js:35
 msgid "Show RAM and CPU usage on the desktop"
 msgstr "Показывать использование RAM и CPU на рабочем столе"
 
-#: prefs.js:38
+#: prefs.js:291
 msgid "Position"
 msgstr "Позиция"
 
-#: prefs.js:43
+#: prefs.js:296
 msgid "Widget Position"
 msgstr "Позиция виджета"
 
-#: prefs.js:47
-msgid "Horizontal Position (%)"
-msgstr "Горизонтальная позиция (%)"
-
-#: prefs.js:48
+#: prefs.js:303
 msgid "0 = left edge, 100 = right edge"
 msgstr "0 = левый край, 100 = правый край"
 
-#: prefs.js:60
-msgid "Vertical Position (%)"
-msgstr "Вертикальная позиция (%)"
-
-#: prefs.js:61
+#: prefs.js:312
 msgid "0 = top edge, 100 = bottom edge"
 msgstr "0 = верхний край, 100 = нижний край"
 
-#: prefs.js:75
+#: prefs.js:332
 msgid "Opacity"
 msgstr "Прозрачность"
 
-#: prefs.js:76
+#: prefs.js:333
 msgid "Widget transparency (0 = invisible, 1 = opaque)"
 msgstr "Прозрачность виджета (0 = невидимый, 1 = непрозрачный)"
 
-#: widgets/stats.js:22
+#: widgets/stats.js:26
 msgid "System"
 msgstr "Система"
 
-#: widgets/stats.js:27
+#: widgets/stats.js:38
 msgid "RAM"
 msgstr "ОЗУ"
 
-#: widgets/stats.js:38
+#: widgets/stats.js:41
 msgid "CPU"
 msgstr "ЦПУ"
 
-#: widgets/world-clock.js:155
+#: widgets/world-clock.js:229
 msgid "World Clock"
 msgstr "Мировые часы"
 
-#: widgets/hourly-weather.js:29
+#: widgets/hourly-weather.js:31
 msgid "Hourly"
 msgstr "Почасовой"
 
-#: widgets/weekly-weather.js:29
-msgid "Weekly"
-msgstr "Еженедельно"
+#: widgets/weather-placeholder.js:19
+msgid "Refreshing..."
+msgstr "Обновление…"
+
+#: widgets/weather-placeholder.js:18
+msgid "Weather unavailable"
+msgstr "Данные о погоде недоступны"
+
+#: widgets/weather-placeholder.js:22
+msgid "Forecast unavailable"
+msgstr "Прогноз недоступен"
+
+#: widgets/weather-placeholder.js:52
+msgid "Will retry automatically"
+msgstr "Попытка будет повторена автоматически"
+
+#: prefs.js:41
+msgid "Weather in clock widget"
+msgstr "Погода в виджете часов"
+
+#: prefs.js:42
+msgid "Show current conditions with the clock"
+msgstr "Показывать текущую погоду рядом с часами"
+
+#: prefs.js:52 prefs.js:308
+msgid "Hourly weather forecast"
+msgstr "Почасовой прогноз погоды"
+
+#: prefs.js:53
+msgid "Show hourly weather forecasts"
+msgstr "Показывать прогноз по часам"
+
+#: prefs.js:312
+msgid "Hours to show"
+msgstr "Количество часов"
+
+#: prefs.js:59 prefs.js:325
+msgid "Daily weather forecast"
+msgstr "Прогноз погоды по дням"
+
+#: prefs.js:60
+msgid "Show daily weather forecasts"
+msgstr "Показывать прогноз по дням"
+
+#: prefs.js:329
+msgid "Days to show"
+msgstr "Количество дней"
+
+#: prefs.js:62
+msgid "Calendar widget"
+msgstr "Виджет календаря"
+
+#: prefs.js:63
+msgid "Show the current month calendar on the desktop"
+msgstr "Показывать календарь на текущий месяц на рабочем столе"
+
+#: prefs.js:69
+msgid "World clock widget"
+msgstr "Виджет мировых часов"
+
+#: prefs.js:70
+msgid "Show a multi-timezone analog clock on the desktop"
+msgstr ""
+"Показывать на рабочем столе аналоговые часы для нескольких часовых поясов"
+
+#: prefs.js:86
+msgid "World clock timezones"
+msgstr "Часовые пояса мировых часов"
+
+#: prefs.js:96
+msgid ""
+"Example: UTC, Africa/Nairobi, Europe/London, Asia/Tokyo, America/Sao_Paulo, "
+"America/New_York"
+msgstr ""
+"Например: UTC, Africa/Nairobi, Europe/London, Asia/Tokyo, America/Sao_Paulo,"
+" America/New_York"
+
+#: prefs.js:115
+msgid "World clock hour marks"
+msgstr "Часовые деления мировых часов"
+
+#: prefs.js:116
+msgid "World clock second hand"
+msgstr "Секундная стрелка мировых часов"
+
+#: prefs.js:117
+msgid "World clock dial numbers"
+msgstr "Цифры на циферблате мировых часов"
+
+#: prefs.js:118
+msgid "World clock relative time"
+msgstr "Разница с местным временем"
+
+#: prefs.js:127 prefs.js:132
+msgid "Clock Style"
+msgstr "Оформление часов"
+
+#: prefs.js:136
+msgid "Enable clock style override"
+msgstr "Использовать своё оформление часов"
+
+#: prefs.js:137
+msgid "Use custom clock styling instead of the stylesheet default"
+msgstr ""
+"Использовать собственные настройки оформления вместо стиля из таблицы стилей"
+
+#: prefs.js:143
+msgid "24-hour format"
+msgstr "24-часовой формат"
+
+#: prefs.js:144
+msgid "Use a 24-hour clock instead of 12-hour"
+msgstr "Использовать 24-часовой формат вместо 12-часового"
+
+#: prefs.js:150
+msgid "Font weight"
+msgstr "Насыщенность шрифта"
+
+#: prefs.js:151
+msgid "100 (thin) to 900 (black)"
+msgstr "От 100 (тонкий) до 900 (очень жирный)"
+
+#: prefs.js:166
+msgid "Hour/minute size ratio"
+msgstr "Соотношение размеров цифр часов и минут"
+
+#: prefs.js:167
+msgid "0.5 = smaller hours, 1.0 = equal size, 1.5 = bigger hours"
+msgstr ""
+"0,5 — часы мельче минут, 1,0 — одинаковый размер, 1,5 — часы крупнее минут"
+
+#: prefs.js:182
+msgid "Clock color"
+msgstr "Цвет часов"
+
+#: prefs.js:183
+msgid "Color used when the clock style override is enabled"
+msgstr "Цвет часов при использовании собственного оформления"
+
+#: prefs.js:213
+msgid "Weather"
+msgstr "Погода"
+
+#: prefs.js:219
+msgid "Location"
+msgstr "Местоположение"
+
+#: prefs.js:220
+msgid ""
+"Online name services receive your coordinates. Data: OpenStreetMap "
+"contributors (ODbL)."
+msgstr ""
+"Онлайн-сервисы определения названия места получают ваши координаты. Данные: "
+"участники OpenStreetMap (ODbL)."
+
+#: prefs.js:225
+msgid "Automatic location"
+msgstr "Автоматическое определение местоположения"
+
+#: prefs.js:226
+msgid ""
+"Detect your location automatically. Falls back to the manual coordinates "
+"below when unavailable."
+msgstr ""
+"Определять местоположение автоматически. Если это не удастся, будут "
+"использованы координаты, указанные ниже."
+
+#: prefs.js:232
+msgid "Local - GWeather"
+msgstr "Локально — GWeather"
+
+#: prefs.js:233
+msgid "Nominatim"
+msgstr "Nominatim"
+
+#: prefs.js:234
+msgid "Photon"
+msgstr "Photon"
+
+#: prefs.js:237
+msgid "Location name provider"
+msgstr "Источник названия места"
+
+#: prefs.js:238
+msgid "Coordinate lookup"
+msgstr "Поиск координат"
+
+#: prefs.js:245
+msgid "Latitude"
+msgstr "Широта"
+
+#: prefs.js:246 prefs.js:261
+msgid "Used when automatic location is unavailable"
+msgstr "Используется, если не удалось автоматически определить местоположение"
+
+#: prefs.js:260
+msgid "Longitude"
+msgstr "Долгота"
+
+#: prefs.js:274
+msgid "Temperature"
+msgstr "Температура"
+
+#: prefs.js:278
+msgid "Celsius"
+msgstr "Цельсий"
+
+#: prefs.js:279
+msgid "Fahrenheit"
+msgstr "Фаренгейт"
+
+#: prefs.js:282
+msgid "Temperature unit"
+msgstr "Единица измерения температуры"
+
+#: prefs.js:283
+msgid "Choose how temperatures are displayed"
+msgstr "Выберите, в каких единицах отображать температуру"
+
+#: prefs.js:302
+msgid "Horizontal position (%)"
+msgstr "Положение по горизонтали (%)"
+
+#: prefs.js:311
+msgid "Vertical position (%)"
+msgstr "Положение по вертикали (%)"
+
+#: prefs.js:321
+msgid "Clock position"
+msgstr "Положение часов"
+
+#: prefs.js:322
+msgid "Stats position"
+msgstr "Положение системного монитора"
+
+#: prefs.js:323
+msgid "Calendar position"
+msgstr "Положение календаря"
+
+#: prefs.js:324
+msgid "World clock position"
+msgstr "Положение мировых часов"
+
+#: prefs.js:325
+msgid "Hourly forecast position"
+msgstr "Положение почасового прогноза"
+
+#: prefs.js:379
+msgid "Daily forecast position"
+msgstr "Положение прогноза по дням"
+
+#: prefs.js:347
+msgid "Effects"
+msgstr "Эффекты"
+
+#: prefs.js:352
+msgid "Visual effects"
+msgstr "Визуальные эффекты"
+
+#: prefs.js:356
+msgid "Blur effect"
+msgstr "Размытие"
+
+#: prefs.js:357
+msgid "Apply a frosted glass blur behind the widgets"
+msgstr "Размывать фон за виджетами для эффекта матового стекла"
+
+#: prefs.js:363
+msgid "Glass reflection"
+msgstr "Отражение на стекле"
+
+#: prefs.js:364
+msgid "Add a subtle sheen across the top of each widget"
+msgstr "Добавлять лёгкий блик в верхней части каждого виджета"
+
+#: prefs.js:370
+msgid "Reflection style"
+msgstr "Стиль отражения"
+
+#: prefs.js:371
+msgid "Choose the kind of glass reflection to apply"
+msgstr "Выберите вид отражения на стекле"
+
+#: prefs.js:374
+msgid "Sheen"
+msgstr "Блик"
+
+#: prefs.js:375
+msgid "Mirror"
+msgstr "Зеркало"
+
+#: prefs.js:383
+msgid "Sponsor"
+msgstr "Поддержать проект"
+
+#: prefs.js:388
+msgid "Support Glass Widgets"
+msgstr "Поддержать Glass Widgets"
+
+#: prefs.js:400
+msgid ""
+"Glass-widgets is free, if you'd like to support it, a coffee goes toward "
+"keeping it working through GNOME Shell updates."
+msgstr ""
+"Glass Widgets распространяется бесплатно. Если хотите поддержать проект, "
+"угостите разработчика кофе: это поможет сохранять совместимость с новыми "
+"версиями GNOME Shell."
+
+#: prefs.js:411
+msgid "QR code to buy the developer a coffee"
+msgstr "QR-код, чтобы угостить разработчика кофе"
+
+#: prefs.js:415
+msgid ""
+"Scan to buy me a coffee, it keeps glass-widgets running through GNOME Shell "
+"updates."
+msgstr ""
+"Отсканируйте код, чтобы угостить меня кофе и помочь поддерживать Glass "
+"Widgets при выходе новых версий GNOME Shell."
+
+#: widgets/calendar.js:52
+msgid "Mon"
+msgstr "Пн"
+
+#: widgets/calendar.js:52
+msgid "Tue"
+msgstr "Вт"
+
+#: widgets/calendar.js:52
+msgid "Wed"
+msgstr "Ср"
+
+#: widgets/calendar.js:52
+msgid "Thu"
+msgstr "Чт"
+
+#: widgets/calendar.js:52
+msgid "Fri"
+msgstr "Пт"
+
+#: widgets/calendar.js:52
+msgid "Sat"
+msgstr "Сб"
+
+#: widgets/calendar.js:52
+msgid "Sun"
+msgstr "Вс"
+
+#: widgets/weekly-weather.js:40
+msgid "Daily"
+msgstr "По дням"
+
+#: widgets/world-clock.js:79
+msgid "Today"
+msgstr "Сегодня"
+
+#: widgets/world-clock.js:81
+msgid "Tomorrow"
+msgstr "Завтра"
+
+#: widgets/world-clock.js:83
+msgid "Yesterday"
+msgstr "Вчера"
+
+#: widgets/world-clock.js:90
+msgid "HRS"
+msgstr " ч"
