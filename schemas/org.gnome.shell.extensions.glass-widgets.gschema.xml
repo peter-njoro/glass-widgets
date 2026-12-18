@@ -39,7 +39,7 @@
     </key>
     -->
     <key type="as" name="world-clock-entries">
-      <default>[]</default>
+      <default>['{"tz":"Africa/Nairobi","label":"Nairobi"}', '{"tz":"Europe/London","label":"London"}', '{"tz":"Asia/Tokyo","label":"Tokyo"}', '{"tz":"America/New_York","label":"New York"}']</default>
       <summary>Timezone entries for the world clock widget</summary>
     </key>
     <key type="b" name="world-clock-show-ticks">
