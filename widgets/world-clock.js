@@ -75,7 +75,7 @@ class GlassWorldClockWidget extends St.BoxLayout {
     _init(settings = null) {
         super._init({
             style_class: 'glass-card glass-world-clock-card',
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             x_align: Clutter.ActorAlign.CENTER,
         });
 
@@ -158,7 +158,7 @@ class GlassWorldClockWidget extends St.BoxLayout {
         const showRelativeTime = this._settings?.get_boolean(WORLD_CLOCK_KEYS.showRelativeTime) ?? true;
 
         const wrap = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             style_class: 'glass-world-clock-item',
             x_align: Clutter.ActorAlign.CENTER,
             width: CLOCK_SIZE,

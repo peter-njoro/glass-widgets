@@ -14,7 +14,7 @@ class GlassHourlyWeather extends St.BoxLayout {
     _init(forecast) {
         super._init({
             style_class: 'glass-card glass-forecast-card glass-hourly-card',
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             width: FORECAST_CONFIG.cardWidthPx,
             height: FORECAST_CONFIG.cardHeightPx,
         });
@@ -60,7 +60,7 @@ class GlassHourlyWeather extends St.BoxLayout {
         for (const item of items) {
             const column = new St.BoxLayout({
                 style_class: 'glass-forecast-item',
-                vertical: true,
+                orientation: Clutter.Orientation.VERTICAL,
             });
             column.add_child(new St.Label({
                 style_class: 'glass-forecast-time',

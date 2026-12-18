@@ -39,7 +39,7 @@ export function createWeatherPlaceholder({source, type}) {
     placeholder.add_child(icon);
     const textColumn = new St.BoxLayout({
         style_class: 'glass-weather-placeholder-text',
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         y_align: Clutter.ActorAlign.CENTER,
     });
     const message = new St.Label({

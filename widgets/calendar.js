@@ -12,7 +12,7 @@ class GlassCalendarWidget extends St.BoxLayout {
     _init(settings = null) {
         super._init({
             style_class: 'glass-card glass-calendar-card',
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             x_align: Clutter.ActorAlign.CENTER,
         });
 
@@ -66,7 +66,7 @@ class GlassCalendarWidget extends St.BoxLayout {
 
         const monthGrid = new St.BoxLayout({
             style_class: 'glass-calendar-grid',
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
         });
 
         let currentDay = 1;
