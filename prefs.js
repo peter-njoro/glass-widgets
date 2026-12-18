@@ -243,6 +243,11 @@ export default class GlassWidgetsPreferences extends ExtensionPreferences {
         settings.bind('weather-auto-location', autoLocationRow, 'active', 0);
         locationGroup.add(autoLocationRow);
 
+        locationGroup.add(new Adw.ActionRow({
+            title: _('Enable Location Services'),
+            subtitle: _('Settings > Privacy and Security > Location'),
+        }));
+
         const nameProviderModel = new Gtk.StringList();
         for (const [id, label] of new Map([
             [LOCATION_NAME_PROVIDER.LOCAL, _('Local - GWeather')],
