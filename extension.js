@@ -24,7 +24,6 @@ import {GlassForecast} from './widgets/forecast.js';
 import {GlassHourlyWeather} from './widgets/hourly-weather.js';
 import {GlassWeeklyWeather} from './widgets/weekly-weather.js';
 import {POSITION_KEYS, migratePositionSettings} from './widgets/position.js';
-import {debugWeather} from './widgets/weather-debug.js';
 // Media player widget is intentionally deferred and kept out of the current
 // stable build. It will ship later once the D-Bus sandboxing issues are sorted
 // out, so it is not loaded here.
@@ -50,7 +49,6 @@ const VISIBILITY_KEYS = [
 
 export default class GlassWidgetsExtension extends Extension {
     enable() {
-        debugWeather('extension enabled; weather diagnostics active');
         this._settings = this.getSettings();
         migratePositionSettings(this._settings);
         this._locationHelper = new GlassLocation(this._settings);

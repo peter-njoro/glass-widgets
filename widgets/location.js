@@ -10,7 +10,6 @@ import Soup from 'gi://Soup';
 
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import {PROJECT_URL} from './metadata.js';
-import {debugWeather} from './weather-debug.js';
 
 const AUTO_LOCATION_KEY = 'weather-auto-location';
 const NAME_PROVIDER_KEY = LOCATION_NAME_KEYS.provider;
@@ -67,8 +66,6 @@ export const GlassLocation = GObject.registerClass({
         this._gclueTimeoutId = 0;
         this._gclueRequestSerial = 0;
 
-        debugWeather(`location helper started; automatic location ${settings.get_boolean(AUTO_LOCATION_KEY) ? 'enabled' : 'disabled'}`);
-
         this._settingsChangedIds = [];
         this._settingsChangedIds.push(settings.connect(
             `changed::${AUTO_LOCATION_KEY}`, () => this._updateLocation()));
@@ -119,7 +116,6 @@ export const GlassLocation = GObject.registerClass({
 
         this._gclueStarting = true;
         const requestSerial = ++this._gclueRequestSerial;
-        debugWeather(`starting GeoClue request as ${APP_ID}`);
         this._gclueTimeoutId = GLib.timeout_add_seconds(
             GLib.PRIORITY_DEFAULT, GEOLOCATION_TIMEOUT_SECONDS, () => {
                 this._gclueTimeoutId = 0;
@@ -127,7 +123,6 @@ export const GlassLocation = GObject.registerClass({
                     return GLib.SOURCE_REMOVE;
 
                 console.error('glass-widgets: timed out waiting for GeoClue location');
-                debugWeather('GeoClue did not provide a location before timeout');
                 this._stopGClue();
                 this._setLocation(this._makeManualLocation());
                 return GLib.SOURCE_REMOVE;
@@ -142,11 +137,9 @@ export const GlassLocation = GObject.registerClass({
                     this._gclueStarting = false;
                     try {
                         this._gclueService = Geoclue.Simple.new_finish(result);
-                        debugWeather(`GeoClue request completed; location ${this._gclueService.location ? 'available' : 'not available yet'}`);
                         this._updateGClueMonitoring();
                     } catch (e) {
                         this._clearGClueTimeout();
-                        debugWeather(`GeoClue request failed: ${e}`);
                         console.error(`glass-widgets: failed to get geolocation: ${e}`);
                         this._gclueService = null;
                         this._setLocation(this._makeManualLocation());
@@ -155,7 +148,6 @@ export const GlassLocation = GObject.registerClass({
         } catch (e) {
             this._gclueStarting = false;
             this._clearGClueTimeout();
-            debugWeather(`could not start GeoClue: ${e}`);
             console.error(`glass-widgets: failed to start geolocation: ${e}`);
             this._setLocation(this._makeManualLocation());
         }
@@ -165,7 +157,6 @@ export const GlassLocation = GObject.registerClass({
         const geoLocation = this._gclueService.location;
         if (geoLocation) {
             this._clearGClueTimeout();
-            debugWeather('GeoClue location update received');
             this._setLocation(GWeather.Location.new_detached(''
                 , null, geoLocation.latitude, geoLocation.longitude));
         }
@@ -200,7 +191,6 @@ export const GlassLocation = GObject.registerClass({
 
     _updateLocation() {
         if (this._settings.get_boolean(AUTO_LOCATION_KEY)) {
-            debugWeather('using automatic location');
             if (this._gclueService)
                 this._updateGClueMonitoring();
             else
@@ -208,7 +198,6 @@ export const GlassLocation = GObject.registerClass({
         } else {
             this._stopGClue();
             const location = this._makeManualLocation();
-            debugWeather(`using manual location; coordinates ${location ? 'configured' : 'not configured'}`);
             this._setLocation(location);
         }
     }
@@ -221,7 +210,6 @@ export const GlassLocation = GObject.registerClass({
             return;
 
         this._location = location;
-        debugWeather(`weather location changed; location ${location ? 'available' : 'unavailable'}`);
         this._resolveLocationName();
         this.emit(LOCATION_CHANGED_SIGNAL, location);
     }
@@ -252,7 +240,6 @@ export const GlassLocation = GObject.registerClass({
             const [latitude, longitude] = this._location.get_coords();
             if (latitude === 0 && longitude === 0) {
                 this._setLocationName(_('Null Island'));
-                debugWeather('using the local Null Island label; reverse geocoding skipped');
                 return;
             }
         }
