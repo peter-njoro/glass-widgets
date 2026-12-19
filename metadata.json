@@ -2,13 +2,14 @@
   "uuid": "glass-widgets@peter-njoro.github.io",
   "name": "Glass Widgets",
   "description": "Frosted glass desktop widgets for GNOME Shell: a live clock with weather (condition icon, temperature, Celsius/Fahrenheit choice), and system stats with RAM/CPU doughnut gauges (change color based on accent color). Adjustable position, opacity, and blur effect.",
-  "version": 15,
+  "version": 16,
   "shell-version": [
     "46",
     "47",
     "48",
     "49",
-    "50"
+    "50",
+    "51"
   ],
   "url": "https://github.com/peter-njoro/glass-widgets",
   "settings-schema": "org.gnome.shell.extensions.glass-widgets",

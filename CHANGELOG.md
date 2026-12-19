@@ -1,5 +1,24 @@
 # Changelog
 
+## v16 - 2026-12-19
+
+### Added
+
+- Default world clock timezones for Nairobi, London, Tokyo, and New York ([#44](https://github.com/peter-njoro/glass-widgets/pull/44))
+- An opt-in “Null Island” joke label for manual coordinates at 0°, 0° ([#44](https://github.com/peter-njoro/glass-widgets/pull/44))
+- A Preferences note showing where to enable GNOME Location Services ([#44](https://github.com/peter-njoro/glass-widgets/pull/44))
+- Temporary weather diagnostics for location resolution, network status, and forecast requests ([#44](https://github.com/peter-njoro/glass-widgets/pull/44))
+
+### Changed
+
+- Replaced the removed `St.BoxLayout.vertical` property with `orientation` for GNOME Shell 51 compatibility while retaining support for GNOME 46–50 ([#44](https://github.com/peter-njoro/glass-widgets/pull/44))
+- Hourly forecast selection now uses the forecast location's time ([#44](https://github.com/peter-njoro/glass-widgets/pull/44))
+
+### Fixed
+
+- Automatic location now identifies as GNOME Shell for GeoClue policy checks and times out if no location is returned, falling back to manual coordinates ([#44](https://github.com/peter-njoro/glass-widgets/pull/44))
+- Forecast HTTP requests now have a timeout ([#44](https://github.com/peter-njoro/glass-widgets/pull/44))
+
 ## v15 - 2026-11-17
 
 ### Added

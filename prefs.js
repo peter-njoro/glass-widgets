@@ -1,4 +1,4 @@
-import {CLOCK_WEATHER_KEY, HOURLY_FORECAST_CONFIG, LOCATION_NAME_KEYS, LOCATION_NAME_PROVIDER, POSITION_CONFIG, WEEKLY_FORECAST_CONFIG, WORLD_CLOCK_KEYS} from './widgets/settings.js';
+import {CLOCK_WEATHER_KEY, HOURLY_FORECAST_CONFIG, LOCATION_NAME_KEYS, LOCATION_NAME_PROVIDER, NULL_ISLAND_KEY, POSITION_CONFIG, WEEKLY_FORECAST_CONFIG, WORLD_CLOCK_KEYS} from './widgets/settings.js';
 'use strict';
 
 import Adw from 'gi://Adw';
@@ -242,6 +242,18 @@ export default class GlassWidgetsPreferences extends ExtensionPreferences {
         });
         settings.bind('weather-auto-location', autoLocationRow, 'active', 0);
         locationGroup.add(autoLocationRow);
+
+        const nullIslandRow = new Adw.SwitchRow({
+            title: _('Treat 0°, 0° as Null Island'),
+            subtitle: _('Use the manual coordinates 0, 0 as a real location instead of treating them as unset.'),
+        });
+        settings.bind(NULL_ISLAND_KEY, nullIslandRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        locationGroup.add(nullIslandRow);
+
+        locationGroup.add(new Adw.ActionRow({
+            title: _('Enable Location Services'),
+            subtitle: _('Settings > Privacy and Security > Location'),
+        }));
 
         const nameProviderModel = new Gtk.StringList();
         for (const [id, label] of new Map([

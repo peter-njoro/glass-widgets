@@ -16,7 +16,7 @@ class GlassClockWidget extends St.BoxLayout {
     _init(settings = null, locationHelper = null, getForecast = null) {
         super._init({
             style_class: 'glass-card glass-clock-card',
-            vertical: false,
+            orientation: Clutter.Orientation.HORIZONTAL,
         });
 
         this._settings = settings;
@@ -33,7 +33,7 @@ class GlassClockWidget extends St.BoxLayout {
         this._weatherId = null;
 
         this._leftBox = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             style_class: 'glass-clock-left',
             y_align: Clutter.ActorAlign.CENTER,
         });
@@ -69,7 +69,7 @@ class GlassClockWidget extends St.BoxLayout {
 
     _buildWeather(locationHelper) {
         this._weatherBox = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             style_class: 'glass-clock-weather-col',
             y_align: Clutter.ActorAlign.CENTER,
         });

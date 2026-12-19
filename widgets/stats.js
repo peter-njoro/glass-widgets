@@ -17,7 +17,7 @@ class GlassStatsWidget extends St.BoxLayout {
     _init() {
         super._init({
             style_class: 'glass-card glass-stats-card',
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             x_align: Clutter.ActorAlign.CENTER,
         });
 
@@ -50,7 +50,7 @@ class GlassStatsWidget extends St.BoxLayout {
     }
 
     _buildGauge(labelText) {
-        const box = new St.BoxLayout({vertical: true});
+        const box = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL});
 
         const ringBox = new St.Widget({
             layout_manager: new Clutter.BinLayout(),
