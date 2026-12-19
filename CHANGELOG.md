@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Default world clock timezones for Nairobi, London, Tokyo, and New York
+- An opt-in “Null Island” joke label for manual coordinates at 0°, 0°
+- A Preferences note showing where to enable GNOME Location Services
+- Temporary weather diagnostics for location resolution, network status, and forecast requests
+
+### Changed
+
+- Replaced the removed `St.BoxLayout.vertical` property with `orientation` for GNOME Shell 51 compatibility while retaining support for GNOME 46–50
+- Hourly forecast selection now uses the forecast location's time
+
+### Fixed
+
+- Automatic location now identifies as GNOME Shell for GeoClue policy checks and times out if no location is returned, falling back to manual coordinates
+- Forecast HTTP requests now have a timeout
+
 ## v15 - 2026-11-17
 
 ### Added

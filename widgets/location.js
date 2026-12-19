@@ -1,4 +1,4 @@
-import {LOCATION_CHANGED_SIGNAL, LOCATION_NAME_CHANGED_SIGNAL, LOCATION_NAME_KEYS, LOCATION_NAME_PROVIDER} from './settings.js';
+import {LOCATION_CHANGED_SIGNAL, LOCATION_NAME_CHANGED_SIGNAL, LOCATION_NAME_KEYS, LOCATION_NAME_PROVIDER, NULL_ISLAND_KEY} from './settings.js';
 'use strict';
 
 import GObject from 'gi://GObject';
@@ -8,6 +8,7 @@ import Geoclue from 'gi://Geoclue';
 import GWeather from 'gi://GWeather';
 import Soup from 'gi://Soup';
 
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import {PROJECT_URL} from './metadata.js';
 import {debugWeather} from './weather-debug.js';
 
@@ -77,6 +78,8 @@ export const GlassLocation = GObject.registerClass({
             `changed::${LAT_KEY}`, () => this._updateLocation()));
         this._settingsChangedIds.push(settings.connect(
             `changed::${LON_KEY}`, () => this._updateLocation()));
+        this._settingsChangedIds.push(settings.connect(
+            `changed::${NULL_ISLAND_KEY}`, () => this._updateLocation()));
 
         this._networkMonitor = networkMonitor ?? Gio.NetworkMonitor.get_default();
         this._networkChangedId = this._networkMonitor.connect(
@@ -105,7 +108,7 @@ export const GlassLocation = GObject.registerClass({
     _makeManualLocation() {
         const lat = this._settings.get_double(LAT_KEY);
         const lon = this._settings.get_double(LON_KEY);
-        if (lat === 0 && lon === 0)
+        if (lat === 0 && lon === 0 && !this._settings.get_boolean(NULL_ISLAND_KEY))
             return null;
         return GWeather.Location.new_detached('', null, lat, lon);
     }
@@ -245,6 +248,14 @@ export const GlassLocation = GObject.registerClass({
     _resolveLocationName() {
         this._cancelNameLookup();
         this._setLocationName(null);
+        if (this._location) {
+            const [latitude, longitude] = this._location.get_coords();
+            if (latitude === 0 && longitude === 0) {
+                this._setLocationName(_('Null Island'));
+                debugWeather('using the local Null Island label; reverse geocoding skipped');
+                return;
+            }
+        }
         const provider = this._settings.get_int(NAME_PROVIDER_KEY);
         if (!this._location || !LOCATION_NAME_SERVICES.has(provider))
             return;

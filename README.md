@@ -77,6 +77,10 @@ Online name resolution works with both automatic and manual locations. It sends 
 
 Nominatim and Photon use [OpenStreetMap data](https://www.openstreetmap.org/copyright).
 
+### Null Island
+
+“Null Island” is a joke label shown for manual coordinates `0, 0` when **Treat 0°, 0° as Null Island** is enabled. It is not a real island; the coordinates are in the Gulf of Guinea.
+
 The public [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) limits the entire application's traffic to one request per second and requires caching, application identification, and attribution. Use it only for occasional lookups, not bulk geocoding or continuous tracking; select Photon or the local database if the public service cannot accommodate your use. Requests are debounced by one second and identify Glass Widgets. Neither public service guarantees availability.
 
 ### Weather availability
