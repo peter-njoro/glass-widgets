@@ -7,7 +7,6 @@ import Soup from 'gi://Soup';
 
 import {FORECAST_CONFIG, WEATHER_DAY_STATE, WEATHER_SIGNALS, getHourlyForecastRange, getWeeklyForecastRange} from './forecast-config.js';
 import {HOURLY_FORECAST_CONFIG, LOCATION_CHANGED_SIGNAL, WEEKLY_FORECAST_CONFIG} from './settings.js';
-import {debugWeather} from './weather-debug.js';
 
 const TEMP_UNIT_KEY = 'weather-temperature-unit';
 const UPDATE_INTERVAL_SECONDS = 30 * 60;
@@ -51,7 +50,6 @@ export const GlassForecast = GObject.registerClass({
         this._networkMonitor = networkMonitor ?? Gio.NetworkMonitor.get_default();
         this._networkChangedId = this._networkMonitor.connect(
             'network-changed', (_monitor, available) => {
-                debugWeather(`network availability changed: ${available}`);
                 if (available && (this._hourly.length === 0 || this._daily.length === 0))
                     this._fetch(true);
             });
@@ -89,7 +87,6 @@ export const GlassForecast = GObject.registerClass({
 
         ++this._requestSerial;
         this._location = location;
-        debugWeather(`forecast location changed; location ${location ? 'available' : 'unavailable'}, GeoClue resolving ${this._locationHelper.resolving}`);
         this._loading = Boolean(location) || this._locationHelper.resolving;
         this._current = null;
         this._hourlyItems = [];
@@ -126,7 +123,6 @@ export const GlassForecast = GObject.registerClass({
         const coordinates = this._getCoordinates();
         if (!coordinates) {
             const loading = this._locationHelper.resolving;
-            debugWeather(`forecast request skipped: coordinates unavailable; GeoClue resolving ${loading}`);
             if (this._loading !== loading) {
                 this._loading = loading;
                 this.emit(WEATHER_SIGNALS.forecastUpdated);
@@ -140,7 +136,6 @@ export const GlassForecast = GObject.registerClass({
 
         this._lastFetch = now;
         const serial = ++this._requestSerial;
-        debugWeather(`starting forecast request ${serial}`);
         if (!this._loading) {
             this._loading = true;
             this.emit(WEATHER_SIGNALS.forecastUpdated);
@@ -163,16 +158,13 @@ export const GlassForecast = GObject.registerClass({
                     const bytes = session.send_and_read_finish(result);
                     if (serial !== this._requestSerial)
                         return;
-                    debugWeather(`forecast request ${serial} returned HTTP ${message.get_status()}`);
                     if (message.get_status() < Soup.Status.OK || message.get_status() >= Soup.Status.MULTIPLE_CHOICES)
                         throw new Error(`HTTP ${message.get_status()}`);
                     const payload = JSON.parse(new TextDecoder().decode(bytes.get_data()));
                     this._setData(payload);
-                    debugWeather(`forecast request ${serial} parsed successfully`);
                 } catch (error) {
                     if (serial !== this._requestSerial)
                         return;
-                    debugWeather(`forecast request ${serial} failed: ${error}`);
                     console.error(`glass-widgets: forecast request failed: ${error}`);
                     this._loading = false;
                     this._current = null;
@@ -193,7 +185,6 @@ export const GlassForecast = GObject.registerClass({
             typeof current.time !== 'string' ||
             !hourly || !daily)
             throw new Error('Forecast response is missing data');
-        debugWeather(`forecast data received: ${hourly.time?.length ?? 0} hourly points, ${daily.time?.length ?? 0} daily points`);
 
         this._current = {
             temperature: this._formatTemperature(current.temperature_2m),
