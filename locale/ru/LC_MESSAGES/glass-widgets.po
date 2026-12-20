@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: glass-widgets 1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 17:09+0100\n"
-"PO-Revision-Date: 2026-12-09 09:00+0800\n"
+"POT-Creation-Date: 2026-12-20 03:31+0800\n"
+"PO-Revision-Date: 2026-12-20 21:30+0800\n"
 "Last-Translator: Felix Wang <172729123+felix-windsor@users.noreply.github.com>\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -450,3 +450,26 @@ msgstr "Вчера"
 #: widgets/world-clock.js:90
 msgid "HRS"
 msgstr " ч"
+
+#: prefs.js:247
+msgid "Treat 0°, 0° as Null Island"
+msgstr "Считать 0°, 0° Нулевым островом"
+
+#: prefs.js:248
+msgid ""
+"Use the manual coordinates 0, 0 as a real location instead of treating them "
+"as unset."
+msgstr ""
+"Использовать введённые вручную координаты 0, 0, а не считать их незаданными."
+
+#: prefs.js:254
+msgid "Enable Location Services"
+msgstr "Включить службы геолокации"
+
+#: prefs.js:255
+msgid "Settings > Privacy and Security > Location"
+msgstr "Параметры > Конфиденциальность и безопасность > Геолокация"
+
+#: widgets/location.js:242
+msgid "Null Island"
+msgstr "Нулевой остров"
