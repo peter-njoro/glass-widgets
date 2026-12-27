@@ -1,5 +1,13 @@
 # Changelog
 
+> **Versioning:** from 1.0.0 onwards, releases are identified by a semantic version name (`MAJOR.MINOR.PATCH`), set as `version-name` in `metadata.json`. Releases before 1.0.0 (v13 to v16) were numbered with the integer counter in `metadata.json`, which does not match extensions.gnome.org's own upload numbering.
+
+## 1.0.0 - 2026-12-27
+
+### Translations
+
+- Completed the Russian translation of the desktop widgets, reviewed by the original translator ([#43](https://github.com/peter-njoro/glass-widgets/pull/43)) - thanks [@felix-windsor](https://github.com/felix-windsor) and [@NaumovSN](https://github.com/NaumovSN)
+
 ## v16 - 2026-12-19
 
 ### Added
