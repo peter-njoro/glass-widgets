@@ -260,6 +260,14 @@ msgstr "Elhelyezés"
 msgid "Widget Position"
 msgstr "A minialkalmazások elhelyezése"
 
+#: prefs.js:366
+msgid "Unlock widget positions"
+msgstr "Minialkalmazások mozgatásának engedélyezése"
+
+#: prefs.js:367
+msgid "Drag widgets on the desktop to change their positions"
+msgstr "Húzza a minialkalmazásokat az asztalon az áthelyezésükhöz."
+
 #: prefs.js:302
 msgid "Horizontal position (%)"
 msgstr "Vízszintes helyzet (%)"
