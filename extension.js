@@ -1,4 +1,4 @@
-import {CLOCK_WEATHER_KEY, POSITION_CONFIG} from './widgets/settings.js';
+import {CLOCK_WEATHER_KEY, POSITION_CONFIG, UNLOCK_WIDGET_POSITIONS_KEY} from './widgets/settings.js';
 /*
  * glass-widgets - Desktop glassmorphism widgets for GNOME Shell
  * Copyright (C) 2026 Peter Njoroge
@@ -24,6 +24,7 @@ import {GlassForecast} from './widgets/forecast.js';
 import {GlassHourlyWeather} from './widgets/hourly-weather.js';
 import {GlassWeeklyWeather} from './widgets/weekly-weather.js';
 import {POSITION_KEYS, migratePositionSettings} from './widgets/position.js';
+import {WidgetDragController} from './widgets/drag.js';
 // Media player widget is intentionally deferred and kept out of the current
 // stable build. It will ship later once the D-Bus sandboxing issues are sorted
 // out, so it is not loaded here.
@@ -62,6 +63,24 @@ export default class GlassWidgetsExtension extends Extension {
         this._widthChangedId = null;
         this._heightChangedId = null;
         this._monitorsChangedId = null;
+        this._dragSignalIds = new Map();
+        this._dragController = new WidgetDragController({
+            stage: global.stage,
+            getMonitor: () => Main.layoutManager.primaryMonitor,
+            savePosition: (widget, position) => {
+                const [xKey, yKey] = this._widgetPositionKeys.get(widget) ?? [];
+                if (!xKey || !yKey)
+                    return;
+                this._settings.set_double(xKey, position.x);
+                this._settings.set_double(yKey, position.y);
+            },
+            onDragStateChanged: (widget, dragging) => {
+                if (dragging)
+                    widget.add_style_class_name('glass-widget-dragging');
+                else
+                    widget.remove_style_class_name('glass-widget-dragging');
+            },
+        });
 
         this._syncWidgets();
         this._addToDesktop();
@@ -141,6 +160,11 @@ export default class GlassWidgetsExtension extends Extension {
     }
 
     _removeWidget(widget) {
+        this._dragController?.cancel(widget);
+        const dragSignalIds = this._dragSignalIds.get(widget) ?? [];
+        for (const id of dragSignalIds)
+            widget.disconnect(id);
+        this._dragSignalIds.delete(widget);
         this._cancelWidgetPosition(widget);
         const sizeChangedIds = this._widgetSizeChangedIds.get(widget) ?? [];
         for (const id of sizeChangedIds)
@@ -189,7 +213,10 @@ export default class GlassWidgetsExtension extends Extension {
 
         this._updatePosition();
 
-        this._monitorsChangedId = Main.layoutManager.connect('monitors-changed', () => this._updatePosition());
+        this._monitorsChangedId = Main.layoutManager.connect('monitors-changed', () => {
+            this._dragController.cancel();
+            this._updatePosition();
+        });
 
         this._positionChangedIds = [];
         for (const positionKeys of Object.values(POSITION_KEYS)) {
@@ -205,9 +232,44 @@ export default class GlassWidgetsExtension extends Extension {
         this._reflectionChangedId = this._settings.connect(`changed::${REFLECTION_ENABLED_KEY}`, () => this._updateReflection());
         this._reflectionStyleChangedId = this._settings.connect(`changed::${REFLECTION_STYLE_KEY}`, () => this._updateReflection());
         this._updateReflection();
+        this._unlockChangedId = this._settings.connect(
+            `changed::${UNLOCK_WIDGET_POSITIONS_KEY}`, () => this._syncDragMode());
+        this._syncDragMode();
+    }
+
+    _syncDragMode() {
+        if (!this._settings)
+            return;
+        const unlocked = this._settings.get_boolean(UNLOCK_WIDGET_POSITIONS_KEY);
+        if (!unlocked)
+            this._dragController?.finish();
+        for (const widget of this._widgets) {
+            if (unlocked)
+                widget.add_style_class_name('glass-widget-unlocked');
+            else
+                widget.remove_style_class_name('glass-widget-unlocked');
+        }
     }
 
     _attachWidget(widget) {
+        widget.reactive = true;
+        const dragSignalIds = [
+            widget.connect('button-press-event', (_widget, event) => {
+                if (!this._settings.get_boolean(UNLOCK_WIDGET_POSITIONS_KEY))
+                    return Clutter.EVENT_PROPAGATE;
+                return this._dragController.start(widget, event) ?
+                    Clutter.EVENT_STOP : Clutter.EVENT_PROPAGATE;
+            }),
+            widget.connect('motion-event', (_widget, event) =>
+                this._dragController.motion(event) ? Clutter.EVENT_STOP : Clutter.EVENT_PROPAGATE),
+            widget.connect('button-release-event', (_widget, event) => {
+                if (event.get_button() !== 1 || this._dragController.activeWidget !== widget)
+                    return Clutter.EVENT_PROPAGATE;
+                this._dragController.finish();
+                return Clutter.EVENT_STOP;
+            }),
+        ];
+        this._dragSignalIds.set(widget, dragSignalIds);
         const sizeChangedIds = [
             widget.connect('notify::width', () => this._queueWidgetPosition(widget)),
             widget.connect('notify::height', () => this._queueWidgetPosition(widget)),
@@ -215,6 +277,7 @@ export default class GlassWidgetsExtension extends Extension {
         ];
         this._widgetSizeChangedIds.set(widget, sizeChangedIds);
         this._widgetContainer.add_child(widget);
+        this._syncDragMode();
         this._queueWidgetPosition(widget);
     }
 
@@ -224,7 +287,7 @@ export default class GlassWidgetsExtension extends Extension {
 
         const id = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
             this._widgetPositionLaterIds.delete(widget);
-            if (this._widgetPositionKeys.has(widget))
+            if (this._widgetPositionKeys.has(widget) && this._dragController.activeWidget !== widget)
                 this._updatePosition([widget]);
             return false;
         });
@@ -264,6 +327,10 @@ export default class GlassWidgetsExtension extends Extension {
             this._settings.disconnect(this._reflectionStyleChangedId);
             this._reflectionStyleChangedId = null;
         }
+        if (this._unlockChangedId) {
+            this._settings.disconnect(this._unlockChangedId);
+            this._unlockChangedId = null;
+        }
         if (this._monitorsChangedId) {
             Main.layoutManager.disconnect(this._monitorsChangedId);
             this._monitorsChangedId = null;
@@ -288,6 +355,8 @@ export default class GlassWidgetsExtension extends Extension {
         this._widgetContainer.set_size(monitor.width, monitor.height);
 
         for (const widget of widgets) {
+            if (this._dragController.activeWidget === widget)
+                continue;
             const [xKey, yKey] = this._widgetPositionKeys.get(widget);
             const x = Math.round(monitor.width * this._settings.get_double(xKey) / POSITION_CONFIG.maximumPercent);
             const y = Math.round(monitor.height * this._settings.get_double(yKey) / POSITION_CONFIG.maximumPercent);

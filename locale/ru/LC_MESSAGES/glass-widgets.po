@@ -47,7 +47,15 @@ msgstr "Позиция"
 msgid "Widget Position"
 msgstr "Позиция виджета"
 
-#: prefs.js:303
+#: prefs.js:366
+msgid "Unlock widget positions"
+msgstr "Разблокировать перемещение виджетов"
+
+#: prefs.js:367
+msgid "Drag widgets on the desktop to change their positions"
+msgstr "Перетаскивайте виджеты на рабочем столе, чтобы изменить их положение."
+
+#: prefs.js:302
 msgid "0 = left edge, 100 = right edge"
 msgstr "0 = левый край, 100 = правый край"
 

@@ -25,6 +25,11 @@
   background-gradient-end: rgba(255, 255, 255, 0.02);
 }
 
+.glass-card.glass-widget-unlocked.glass-widget-dragging {
+  border-color: rgba(126, 200, 255, 0.95);
+  box-shadow: 0 0 0 2px rgba(126, 200, 255, 0.28), 0 8px 28px rgba(0, 0, 0, 0.24);
+}
+
 .glass-widget-container {
   spacing: 12px;
 }

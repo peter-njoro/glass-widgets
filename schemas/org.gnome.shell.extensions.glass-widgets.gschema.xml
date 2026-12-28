@@ -158,6 +158,10 @@
     <key type="i" name="media-x"><default>50</default><range min="0" max="100"/><summary>Media player X position (%)</summary></key>
     <key type="i" name="media-y"><default>50</default><range min="0" max="100"/><summary>Media player Y position (%)</summary></key>
     -->
+    <key type="b" name="unlock-widget-positions">
+      <default>false</default>
+      <summary>Allow dragging desktop widgets to change their positions</summary>
+    </key>
     <key type="d" name="widget-opacity">
       <default>0.85</default>
       <summary>Widget opacity</summary>
