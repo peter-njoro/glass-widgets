@@ -1,4 +1,4 @@
-import {CLOCK_WEATHER_KEY, HOURLY_FORECAST_CONFIG, LOCATION_NAME_KEYS, LOCATION_NAME_PROVIDER, NULL_ISLAND_KEY, POSITION_CONFIG, WEEKLY_FORECAST_CONFIG, WORLD_CLOCK_KEYS} from './widgets/settings.js';
+import {CLOCK_WEATHER_KEY, HOURLY_FORECAST_CONFIG, LOCATION_NAME_KEYS, LOCATION_NAME_PROVIDER, NULL_ISLAND_KEY, POSITION_CONFIG, UNLOCK_WIDGET_POSITIONS_KEY, WEEKLY_FORECAST_CONFIG, WORLD_CLOCK_KEYS} from './widgets/settings.js';
 'use strict';
 
 import Adw from 'gi://Adw';
@@ -362,6 +362,13 @@ export default class GlassWidgetsPreferences extends ExtensionPreferences {
 
         const posGroup = new Adw.PreferencesGroup({title: _('Widget Position')});
         positionPage.add(posGroup);
+        const unlockRow = new Adw.SwitchRow({
+            title: _('Unlock widget positions'),
+            subtitle: _('Drag widgets on the desktop to change their positions'),
+        });
+        settings.bind(UNLOCK_WIDGET_POSITIONS_KEY, unlockRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        posGroup.add(unlockRow);
+        const positionSettingsIds = [];
         const addPositionRows = (label, xKey, yKey) => {
             const group = new Adw.PreferencesGroup({title: label});
             positionPage.add(group);
@@ -373,6 +380,8 @@ export default class GlassWidgetsPreferences extends ExtensionPreferences {
                 adjustment: new Gtk.Adjustment({lower: POSITION_CONFIG.minimumPercent, upper: POSITION_CONFIG.maximumPercent, step_increment: POSITION_CONFIG.stepPercent, page_increment: POSITION_CONFIG.pageStepPercent, value: settings.get_double(xKey)}),
             });
             settings.bind(xKey, xRow, 'value', Gio.SettingsBindFlags.DEFAULT);
+            positionSettingsIds.push(settings.connect(`changed::${xKey}`, () =>
+                xRow.adjustment.set_value(settings.get_double(xKey))));
             group.add(xRow);
             const yRow = new Adw.SpinRow({
                 title: _('Vertical position (%)'),
@@ -382,6 +391,8 @@ export default class GlassWidgetsPreferences extends ExtensionPreferences {
                 adjustment: new Gtk.Adjustment({lower: POSITION_CONFIG.minimumPercent, upper: POSITION_CONFIG.maximumPercent, step_increment: POSITION_CONFIG.stepPercent, page_increment: POSITION_CONFIG.pageStepPercent, value: settings.get_double(yKey)}),
             });
             settings.bind(yKey, yRow, 'value', Gio.SettingsBindFlags.DEFAULT);
+            positionSettingsIds.push(settings.connect(`changed::${yKey}`, () =>
+                yRow.adjustment.set_value(settings.get_double(yKey))));
             group.add(yRow);
         };
 
@@ -391,6 +402,11 @@ export default class GlassWidgetsPreferences extends ExtensionPreferences {
         addPositionRows(_('World clock position'), ...POSITION_KEYS.worldclock);
         addPositionRows(_('Hourly forecast position'), ...POSITION_KEYS.hourly);
         addPositionRows(_('Daily forecast position'), ...POSITION_KEYS.weekly);
+        window.connect('close-request', () => {
+            for (const id of positionSettingsIds)
+                settings.disconnect(id);
+            return false;
+        });
         // Media player position is intentionally not exposed in the stable build.
         // The widget will ship later after the app sandboxing issues are resolved.
         // addPositionRows(_('Media player position'), 'media-x', 'media-y');
